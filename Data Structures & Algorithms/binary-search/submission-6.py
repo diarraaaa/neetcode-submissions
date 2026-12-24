@@ -1,0 +1,15 @@
+class Solution:
+    def search(self, nums: List[int], target: int) -> int:
+        left=0
+        right=len(nums)
+        middle=(left+right)//2
+        while left<right:
+            if target>nums[middle]:
+                left=middle+1
+            elif target<nums[middle]:
+                right=middle
+            else:
+                return middle
+            middle=(left+right)//2
+        return -1
+
